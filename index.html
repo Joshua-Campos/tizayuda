@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>TIZAYUDA | Seguridad Inteligente</title>
+
+  <style>
+
+    /* =========================
+       RESET
+    ========================== */
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+
+      --primary:#C0392B;
+      --primary-dark:#8B1A1A;
+
+      --bg:#080808;
+      --card:#111111;
+
+      --text:#ffffff;
+      --gray:#999999;
+
+      --border:#222222;
+
+      --radius:24px;
+
+      --transition:0.3s ease;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+
+      font-family:'Segoe UI',sans-serif;
+
+      background:var(--bg);
+
+      color:var(--text);
+
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* =========================
+       PARTICLES
+    ========================== */
+
+    #particles{
+
+      position:fixed;
+
+      inset:0;
+
+      overflow:hidden;
+
+      z-index:-1;
+    }
+
+    .particle{
+
+      position:absolute;
+
+      width:2px;
+      height:2px;
+
+      background:var(--primary);
+
+      border-radius:50%;
+
+      opacity:0.5;
+
+      animation:float linear infinite;
+    }
+
+    @keyframes float{
+
+      from{
+        transform:translateY(100vh);
+      }
+
+      to{
+        transform:translateY(-120px);
+      }
+    }
+
+    /* =========================
+       NAVBAR
+    ========================== */
+
+    nav{
+
+      position:fixed;
+
+      top:0;
+      left:0;
+
+      width:100%;
+
+      padding:18px 40px;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      background:rgba(8,8,8,0.7);
+
+      backdrop-filter:blur(12px);
+
+      border-bottom:1px solid rgba(255,255,255,0.05);
+
+      z-index:1000;
+    }
+
+    .logo{
+
+      font-size:24px;
+
+      font-weight:900;
+
+      letter-spacing:2px;
+
+      color:var(--primary);
+    }
+
+    .nav-links{
+
+      display:flex;
+
+      gap:30px;
+
+      list-style:none;
+    }
+
+    .nav-links a{
+
+      color:#aaaaaa;
+
+      transition:var(--transition);
+    }
+
+    .nav-links a:hover{
+
+      color:var(--primary);
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero{
+
+      min-height:100vh;
+
+      display:flex;
+
+      flex-direction:column;
+
+      justify-content:center;
+      align-items:center;
+
+      text-align:center;
+
+      padding:120px 20px;
+
+      position:relative;
+
+      overflow:hidden;
+    }
+
+    .hero::before{
+
+      content:'';
+
+      position:absolute;
+
+      inset:0;
+
+      background:
+      radial-gradient(
+        circle at center,
+        rgba(192,57,43,0.15),
+        transparent 65%
+      );
+
+      animation:pulseBg 6s infinite;
+    }
+
+    @keyframes pulseBg{
+
+      0%,100%{
+        opacity:0.5;
+      }
+
+      50%{
+        opacity:1;
+      }
+    }
+
+    .badge{
+
+      background:rgba(192,57,43,0.15);
+
+      border:1px solid rgba(192,57,43,0.3);
+
+      color:var(--primary);
+
+      padding:10px 18px;
+
+      border-radius:999px;
+
+      font-size:12px;
+
+      letter-spacing:1px;
+
+      margin-bottom:30px;
+
+      animation:fadeUp 1s ease;
+    }
+
+    .hero h1{
+
+      font-size:clamp(70px,12vw,140px);
+
+      font-weight:900;
+
+      line-height:1;
+
+      animation:fadeUp 1.1s ease;
+    }
+
+    .hero h1 span{
+      color:var(--primary);
+    }
+
+    .hero p{
+
+      margin-top:24px;
+
+      max-width:700px;
+
+      color:var(--gray);
+
+      font-size:18px;
+
+      line-height:1.8;
+
+      animation:fadeUp 1.3s ease;
+    }
+
+    .hero-buttons{
+
+      margin-top:40px;
+
+      display:flex;
+
+      gap:20px;
+
+      flex-wrap:wrap;
+
+      justify-content:center;
+    }
+
+    .btn{
+
+      padding:16px 34px;
+
+      border-radius:14px;
+
+      font-weight:bold;
+
+      transition:var(--transition);
+
+      display:inline-flex;
+
+      align-items:center;
+
+      justify-content:center;
+    }
+
+    .btn-primary{
+
+      background:var(--primary);
+
+      box-shadow:0 0 30px rgba(192,57,43,0.25);
+    }
+
+    .btn-primary:hover{
+
+      transform:translateY(-4px);
+
+      box-shadow:0 0 45px rgba(192,57,43,0.45);
+    }
+
+    .btn-secondary{
+
+      border:1px solid rgba(255,255,255,0.12);
+    }
+
+    .btn-secondary:hover{
+
+      border-color:var(--primary);
+
+      color:var(--primary);
+    }
+
+    /* =========================
+       SECTIONS
+    ========================== */
+
+    section{
+
+      max-width:1200px;
+
+      margin:auto;
+
+      padding:120px 20px;
+
+      scroll-margin-top:120px;
+    }
+
+    .section-title{
+
+      text-align:center;
+
+      font-size:48px;
+
+      margin-bottom:20px;
+    }
+
+    .section-sub{
+
+      text-align:center;
+
+      color:var(--gray);
+
+      max-width:700px;
+
+      margin:auto;
+
+      line-height:1.8;
+    }
+
+    /* =========================
+       FEATURES
+    ========================== */
+
+    .features-grid{
+
+      margin-top:70px;
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(280px,1fr));
+
+      gap:25px;
+    }
+
+    .card{
+
+      background:var(--card);
+
+      border:1px solid var(--border);
+
+      border-radius:var(--radius);
+
+      padding:35px;
+
+      transition:0.4s;
+
+      opacity:0;
+
+      transform:translateY(40px);
+    }
+
+    .card.active{
+
+      opacity:1;
+
+      transform:translateY(0);
+    }
+
+    .card:hover{
+
+      transform:translateY(-8px);
+
+      border-color:rgba(192,57,43,0.4);
+
+      box-shadow:0 0 40px rgba(192,57,43,0.12);
+    }
+
+    .icon{
+
+      width:60px;
+      height:60px;
+
+      border-radius:16px;
+
+      background:rgba(192,57,43,0.12);
+
+      display:flex;
+
+      align-items:center;
+      justify-content:center;
+
+      font-size:28px;
+
+      margin-bottom:20px;
+    }
+
+    .card h3{
+
+      margin-bottom:12px;
+
+      font-size:20px;
+    }
+
+    .card p{
+
+      color:var(--gray);
+
+      line-height:1.7;
+    }
+
+    /* =========================
+       DOWNLOAD
+    ========================== */
+
+    .download-card{
+
+      margin-top:70px;
+
+      display:grid;
+
+      grid-template-columns:1fr 320px;
+
+      gap:50px;
+
+      background:var(--card);
+
+      border:1px solid var(--border);
+
+      border-radius:30px;
+
+      padding:60px;
+
+      position:relative;
+
+      overflow:hidden;
+    }
+
+    .download-card::before{
+
+      content:'';
+
+      position:absolute;
+
+      inset:0;
+
+      background:
+      radial-gradient(
+        circle at top right,
+        rgba(192,57,43,0.18),
+        transparent 40%
+      );
+
+      pointer-events:none;
+    }
+
+    .download-card h2{
+
+      font-size:52px;
+
+      margin-bottom:20px;
+    }
+
+    .download-card h2 span{
+      color:var(--primary);
+    }
+
+    .download-card p{
+
+      color:var(--gray);
+
+      line-height:1.8;
+
+      margin-bottom:30px;
+    }
+
+    .qr-area{
+
+      display:flex;
+
+      flex-direction:column;
+
+      align-items:center;
+
+      justify-content:center;
+
+      position:relative;
+    }
+
+    .qr-glow{
+
+      position:absolute;
+
+      width:220px;
+      height:220px;
+
+      background:rgba(192,57,43,0.3);
+
+      filter:blur(70px);
+
+      animation:pulseGlow 2.5s infinite;
+    }
+
+    @keyframes pulseGlow{
+
+      0%,100%{
+        transform:scale(1);
+        opacity:0.5;
+      }
+
+      50%{
+        transform:scale(1.15);
+        opacity:1;
+      }
+    }
+
+    .qr-box{
+
+      width:230px;
+      height:230px;
+
+      background:white;
+
+      border-radius:25px;
+
+      padding:15px;
+
+      position:relative;
+
+      z-index:2;
+
+      animation:floatQR 4s ease-in-out infinite;
+    }
+
+    @keyframes floatQR{
+
+      0%,100%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-12px);
+      }
+    }
+
+    .qr-box img{
+
+      width:100%;
+      height:100%;
+
+      object-fit:cover;
+    }
+
+    .download-link{
+
+      margin-top:20px;
+
+      color:#bbbbbb;
+
+      text-align:center;
+
+      font-size:13px;
+
+      word-break:break-all;
+
+      z-index:2;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer{
+
+      padding:50px 20px;
+
+      border-top:1px solid #111111;
+
+      text-align:center;
+    }
+
+    footer h2{
+
+      color:var(--primary);
+
+      margin-bottom:10px;
+    }
+
+    footer p{
+      color:#666666;
+    }
+
+    /* =========================
+       ANIMATIONS
+    ========================== */
+
+    @keyframes fadeUp{
+
+      from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+      }
+
+      to{
+
+        opacity:1;
+
+        transform:translateY(0);
+      }
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media(max-width:900px){
+
+      .download-card{
+        grid-template-columns:1fr;
+      }
+
+      .qr-area{
+        margin-top:20px;
+      }
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        padding:18px 20px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:72px;
+      }
+
+      .section-title{
+        font-size:36px;
+      }
+
+      .download-card h2{
+        font-size:40px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- PARTICLES -->
+
+  <div id="particles"></div>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      TIZAYUDA
+    </div>
+
+    <ul class="nav-links">
+
+      <li>
+        <a href="#features">
+          Funciones
+        </a>
+      </li>
+
+      <li>
+        <a href="#download">
+          Descargar
+        </a>
+      </li>
+
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <header class="hero">
+
+    <div class="badge">
+      🚨 Aplicación de emergencias Android
+    </div>
+
+    <h1>
+      TIZA<span>YUDA</span>
+    </h1>
+
+    <p>
+      Tu ubicación exacta enviada al administrador
+      en segundos durante una emergencia.
+    </p>
+
+    
+
+  </header>
+
+  <!-- FEATURES -->
+
+  <section id="features">
+
+    <h2 class="section-title">
+      Funciones principales
+    </h2>
+
+    <p class="section-sub">
+      Diseñada para actuar rápido cuando más importa.
+    </p>
+
+    <div class="features-grid">
+
+      <div class="card reveal">
+
+        <div class="icon">
+          🚨
+        </div>
+
+        <h3>
+          Botón de emergencia
+        </h3>
+
+        <p>
+          Envía alertas rápidamente con cuenta regresiva de seguridad.
+        </p>
+
+      </div>
+
+      <div class="card reveal">
+
+        <div class="icon">
+          📍
+        </div>
+
+        <h3>
+          GPS preciso
+        </h3>
+
+        <p>
+          Obtiene la ubicación exacta usando GPS y redes móviles.
+        </p>
+
+      </div>
+
+      <div class="card reveal">
+
+        <div class="icon">
+          🔔
+        </div>
+
+        <h3>
+          Alertas instantáneas
+        </h3>
+
+        <p>
+          El administrador recibe notificaciones en tiempo real.
+        </p>
+
+      </div>
+
+      <div class="card reveal">
+
+        <div class="icon">
+          🗺️
+        </div>
+
+        <h3>
+          Integración con Maps
+        </h3>
+
+        <p>
+          Abre automáticamente Google Maps con las coordenadas.
+        </p>
+
+      </div>
+
+      <div class="card reveal">
+
+        <div class="icon">
+          📊
+        </div>
+
+        <h3>
+          Panel administrador
+        </h3>
+
+        <p>
+          Visualiza historial y estadísticas de alertas.
+        </p>
+
+      </div>
+
+      <div class="card reveal">
+
+        <div class="icon">
+          📢
+        </div>
+
+        <h3>
+          Mensajes broadcast
+        </h3>
+
+        <p>
+          Envía avisos y alertas masivas a todos los usuarios.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DOWNLOAD -->
+
+  <section id="download">
+
+    <h2 class="section-title">
+      Descargar aplicación
+    </h2>
+
+    <p class="section-sub">
+      Escanea el QR o utiliza el enlace directo.
+    </p>
+
+    <div class="download-card">
+
+      <div>
+
+        <h2>
+          Instala <span>TIZAYUDA</span>
+        </h2>
+
+        <p>
+          Compatible con Android 7 o superior.
+          Descarga la APK directamente desde Google Drive.
+        </p>
+
+        <a
+          href="https://drive.google.com/file/d/1K0eWxWxxUr2eBzxAtrQZrTHKd5uJn4mP/view?usp=sharing"
+          target="_blank"
+          class="btn btn-primary"
+        >
+          Descargar APK
+        </a>
+
+      </div>
+
+      <div class="qr-area">
+
+        <div class="qr-glow"></div>
+
+        <div class="qr-box">
+
+          <!-- CAMBIA EL NOMBRE SI TU IMAGEN TIENE OTRO -->
+
+          <img
+            src="qr-tizayuda.jpeg"
+            alt="QR TIZAYUDA"
+          >
+
+        </div>
+
+        <div class="download-link">
+          https://drive.google.com/file/d/1K0eWxWxxUr2eBzxAtrQZrTHKd5uJn4mP/view?usp=sharing
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h2>
+      TIZAYUDA
+    </h2>
+
+    <p>
+      Tu seguridad, nuestra prioridad · 2026
+    </p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    /* =========================
+       PARTICLES
+    ========================== */
+
+    const particles =
+    document.getElementById('particles');
+
+    for(let i = 0; i < 40; i++){
+
+      const p =
+      document.createElement('div');
+
+      p.classList.add('particle');
+
+      p.style.left =
+      Math.random() * 100 + '%';
+
+      p.style.animationDuration =
+      5 + Math.random() * 10 + 's';
+
+      p.style.opacity =
+      Math.random();
+
+      p.style.width =
+      p.style.height =
+      Math.random() * 3 + 'px';
+
+      particles.appendChild(p);
+    }
+
+    /* =========================
+       SCROLL ANIMATIONS
+    ========================== */
+
+    const reveals =
+    document.querySelectorAll('.reveal');
+
+    const observer =
+    new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+          entry.target.classList.add('active');
+
+        }
+
+      });
+
+    }, {
+      threshold:0.15
+    });
+
+    reveals.forEach(item => {
+      observer.observe(item);
+    });
+
+  </script>
+
+</body>
+
+</html>
